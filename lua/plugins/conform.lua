@@ -20,7 +20,7 @@ return {
     -- Define your formatters
     formatters_by_ft = {
       -- lua = { "stylua" },
-      python = { "ruff_format" },
+      python = { "ruff_fix", "ruff_format" },
       -- javascript = { "prettierd", "prettier", stop_after_first = true },
     },
     -- Set default options
@@ -31,6 +31,9 @@ return {
     format_on_save = { timeout_ms = 500 },
     -- Customize formatters
     formatters = {
+      ruff_fix = {
+        command = os.getenv("HOME") .. "/.local/bin/ruff",
+      },
       ruff_format = {
         command = os.getenv("HOME") .. "/.local/bin/ruff",
       },
